@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Northstar Homes — Sales Agent</title>
+<style>
+ body{font:16px/1.5 system-ui;margin:0;display:flex;flex-direction:column;height:100vh;background:#f6f7f9}
+ header{padding:12px 16px;background:#12263f;color:#fff;display:flex;gap:12px;align-items:center}
+ header b{font-size:15px} header button{margin-left:auto;font:inherit;padding:6px 12px;border:0;border-radius:6px;cursor:pointer}
+ #log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+ .m{max-width:70ch;padding:9px 13px;border-radius:14px;white-space:pre-wrap}
+ .user{align-self:flex-end;background:#12263f;color:#fff}
+ .bot{align-self:flex-start;background:#fff;border:1px solid #dde}
+ pre{align-self:stretch;background:#fff;border:1px solid #dde;padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+ form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #dde}
+ input{flex:1;font:inherit;padding:10px;border:1px solid #ccd;border-radius:8px}
+</style>
+<header><b>Northstar One — Sales Desk</b><button id=end>End &amp; get analytics</button></header>
+<div id=log><div class="m bot">Hi! Northstar Homes se Aarav bol raha hoon. Aap Northstar One ke baare mein poochhna chahenge?</div></div>
+<form id=f><input id=i placeholder="Type in English, Hindi or Hinglish…" autocomplete=off autofocus><button>Send</button></form>
+<script>
+const sid = Math.random().toString(36).slice(2), log = document.getElementById('log');
+const add = (cls, text) => { const d = document.createElement(cls === 'pre' ? 'pre' : 'div');
+  if (cls !== 'pre') d.className = 'm ' + cls; d.textContent = text; log.append(d); log.scrollTop = 1e9; return d; };
+f.onsubmit = async e => { e.preventDefault(); const msg = i.value.trim(); if (!msg) return;
+  add('user', msg); i.value = ''; const w = add('bot', '…');
+  const r = await fetch('/chat', {method:'POST', headers:{'content-type':'application/json'},
+    body: JSON.stringify({session_id: sid, message: msg})}).then(r => r.json()).catch(e => ({reply:'Error: '+e}));
+  w.textContent = r.reply; };
+end.onclick = async () => { const r = await fetch('/end/' + sid, {method:'POST'}).then(r => r.json());
+  add('pre', JSON.stringify(r, null, 2)); };
+</script>
