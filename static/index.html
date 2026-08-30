@@ -4,6 +4,7 @@
  header{padding:12px 16px;background:#12263f;color:#fff;display:flex;gap:12px;align-items:center}
  header b{font-size:15px} header button{margin-left:auto;font:inherit;padding:6px 12px;border:0;border-radius:6px;cursor:pointer}
  #log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+ #log>*{flex:none}  /* flex children shrink in a fixed-height column; the analytics <pre> collapsed without this */
  .m{max-width:70ch;padding:9px 13px;border-radius:14px;white-space:pre-wrap}
  .user{align-self:flex-end;background:#12263f;color:#fff}
  .bot{align-self:flex-start;background:#fff;border:1px solid #dde}

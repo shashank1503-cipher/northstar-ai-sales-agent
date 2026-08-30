@@ -7,6 +7,13 @@ booking, and post-conversation lead analytics.
 The interesting file is **[`prompt.md`](prompt.md)** — that's the actual deliverable. Everything
 else is the thinnest harness that lets you talk to it.
 
+## Demo
+
+![Conversation](docs/01-conversation.jpg)
+
+Hinglish in, Hinglish out; refuses what it doesn't know; no invented discount.
+More: [booking failure and recovery](docs/02-booking.jpg) · [analytics output](docs/03-analytics.jpg)
+
 ## Run
 
 ```bash
